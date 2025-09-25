@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Diego County Roofing Permit Tool - Freedom Forever</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #2b2f36;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .header {
+            background: #383d47;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #4a5057;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            color: #6ee432;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .freedom-text {
+            color: #6ee432;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            color: #ffffff;
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title::before {
+            content: "🏠";
+        }
+
+        .search-container {
+            background: #383d47;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #4a5057;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 15px;
+            font-size: 15px;
+            background: #2b2f36;
+            border: 1px solid #4a5057;
+            border-radius: 6px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #6ee432;
+            box-shadow: 0 0 0 2px rgba(110, 228, 50, 0.1);
+        }
+
+        input[type="text"]::placeholder {
+            color: #8a8f9a;
+        }
+
+        .btn-primary {
+            background: #6ee432;
+            color: #2b2f36;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #5fd420;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(110, 228, 50, 0.3);
+        }
+
+        .quick-select {
+            margin-top: 25px;
+        }
+
+        .quick-select h3 {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .jurisdiction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+        }
+
+        .jurisdiction-btn {
+            background: #2b2f36;
+            color: #c9cdd4;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #4a5057;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .jurisdiction-btn:hover {
+            background: #4a5057;
+            color: #6ee432;
+            border-color: #6ee432;
+            transform: translateY(-1px);
+        }
+
+        .category-label {
+            color: #6ee432;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-left: 5px;
+            border-left: 3px solid #6ee432;
+            padding-left: 10px;
+        }
+
+        .results-container {
+            display: none;
+            background: #383d47;
+            border-radius: 8px;
+            padding: 25px;
+            border: 1px solid #4a5057;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ahj-header {
+            border-bottom: 1px solid #4a5057;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ahj-name {
+            color: #6ee432;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .ahj-contact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c9cdd4;
+            font-size: 14px;
+        }
+
+        .contact-item a {
+            color: #6ee432;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin: 30px 0;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a5057;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .requirement-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirement-list li {
+            padding: 10px 12px;
+            margin: 6px 0;
+            background: #2b2f36;
+            border-left: 3px solid #6ee432;
+            border-radius: 4px;
+            color: #c9cdd4;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .requirement-list li:hover {
+            background: #323640;
+            padding-left: 16px;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #2b2f36;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .fee-table th,
+        .fee-table td {
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .fee-table th {
+            background: #4a5057;
+            color: #6ee432;
+            font-weight: 600;
+        }
+
+        .fee-table td {
+            color: #c9cdd4;
+            border-bottom: 1px solid #383d47;
+        }
+
+        .fee-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .step-card {
+            background: #2b2f36;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #6ee432;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #6ee432;
+            color: #2b2f36;
+            text-align: center;
+            line-height: 28px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .step-text {
+            color: #c9cdd4;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .inspection-card {
+            background: #2b2f36;
+            border: 1px solid #4a5057;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+        }
+
+        .inspection-card:hover {
+            border-color: #6ee432;
+            background: #323640;
+        }
+
+        .inspection-title {
+            color: #ffffff;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .inspection-details {
+            color: #8a8f9a;
+            font-size: 13px;
+        }
+
+        .warning {
+            background: #4a3030;
+            border: 1px solid #8b4545;
+            color: #ff9999;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #2d4a30;
+            border: 1px solid #4a7350;
+            color: #90ee90;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .info {
+            background: #30404a;
+            border: 1px solid #4a6073;
+            color: #90c0ee;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #8a8f9a;
+        }
+
+        .spinner {
+            border: 3px solid #2b2f36;
+            border-top: 3px solid #6ee432;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-online {
+            background: #2d4a30;
+            color: #6ee432;
+            border: 1px solid #4a7350;
+        }
+
+        .badge-express {
+            background: #4a3d30;
+            color: #ffa500;
+            border: 1px solid #73604a;
+        }
+
+        .badge-tribal {
+            background: #3d304a;
+            color: #a090ff;
+            border: 1px solid #6050a0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .jurisdiction-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            
+            .page-title {
+                font-size: 22px;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+
+            .ahj-contact {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <span class="logo-text">freedom</span>
+            <span class="freedom-text">FOREVER</span>
+        </div>
+        <div style="color: #6ee432; font-size: 14px;">San Diego County Permit Tool</div>
+    </div>
+
+    <div class="container">
+        <h1 class="page-title">San Diego County Roofing Permit Research Tool</h1>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Enter ZIP code, address, or jurisdiction name...">
+                <button class="btn-primary" onclick="performSearch()">Search</button>
+            </div>
+
+            <div class="quick-select">
+                <h3>Quick Select Jurisdictions:</h3>
+                
+                <div class="category-label">Major Cities</div>
+                <div class="jurisdiction-grid" id="majorCities"></div>
+                
+                <div class="category-label">North County</div>
+                <div class="jurisdiction-grid" id="northCounty"></div>
+                
+                <div class="category-label">East County</div>
+                <div class="jurisdiction-grid" id="eastCounty"></div>
+                
+                <div class="category-label">South Bay</div>
+                <div class="jurisdiction-grid" id="southBay"></div>
+                
+                <div class="category-label">Tribal Lands</div>
+                <div class="jurisdiction-grid" id="tribalLands"></div>
+                
+                <div class="category-label">Unincorporated</div>
+                <div class="jurisdiction-grid" id="unincorporated"></div>
+            </div>
+        </div>
+
+        <div class="results-container" id="results">
+            <!-- Results will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive San Diego County AHJ Database
+        const ahjDatabase = {
+            // Major Cities
+            'San Diego': {
+                name: 'City of San Diego',
+                phone: '(619) 446-5300',
+                website: 'https://www.sandiego.gov/development-services',
+                portal: 'https://aca-prod.accela.com/SANDIEGO/',
+                email: 'dsdinfo@sandiego.gov',
+                address: '1222 First Avenue, San Diego, CA 92101',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92101', '92102', '92103', '92104', '92105', '92106', '92107', '92108', '92109', '92110', '92111', '92113', '92114', '92115', '92116', '92117', '92119', '92120', '92121', '92122', '92123', '92124', '92126', '92127', '92128', '92129', '92130', '92131', '92132', '92134', '92135', '92139', '92140', '92145', '92147', '92149', '92150', '92152', '92154', '92155', '92158', '92160', '92161', '92163', '92165', '92166', '92167', '92168', '92169', '92170', '92171', '92172', '92173', '92174', '92175', '92176', '92177', '92182', '92186', '92187', '92190', '92191', '92192', '92193', '92195', '92196', '92197'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application (Form DS-3032)',
+                        'Contractor\'s State License (C-39 Classification)',
+                        'Workers\' Compensation Certificate',
+                        'Property Owner Authorization Letter',
+                        'Manufacturer\'s Installation Instructions',
+                        'Title 24 Energy Compliance Documentation (CF-1R)',
+                        'Asbestos Notification (buildings before 1980)'
+                    ],
+                    commercial: [
+                        'All residential requirements plus:',
+                        'Structural calculations if changing roof structure',
+                        'Plans showing roof layout and drainage',
+                        'Fire-rated assembly details if applicable',
+                        'Fall protection plan for workers'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$200 - $400 based on valuation',
+                    'Re-roof (Commercial)': '$400 - $1,200 based on square footage',
+                    'Plan Check': '65% of permit fee',
+                    'Inspection': 'Included in permit fee',
+                    'Express/Same-day': 'Additional 50% of permit fee'
+                },
+                inspections: [
+                    'Tear-off Inspection',
+                    'Dry-in/Underlayment Inspection',
+                    'Final Inspection',
+                    'Special Inspection for tile roofs over 2:12 pitch'
+                ],
+                submissionProcess: [
+                    'Create account on Accela Citizen Access portal',
+                    'Submit application with all required documents',
+                    'Pay fees online (credit card or e-check)',
+                    'Receive permit approval (1-3 business days)',
+                    'Schedule inspections through portal or call'
+                ],
+                processingTime: '1-3 business days for OTC, 5-10 days for plan check',
+                onlineSubmission: true,
+                expressService: true
+            },
+            'Chula Vista': {
+                name: 'City of Chula Vista',
+                phone: '(619) 691-5101',
+                website: 'https://www.chulavistaca.gov/departments/development-services',
+                portal: 'https://aca-prod.accela.com/chulavista/',
+                email: 'permits@chulavistaca.gov',
+                address: '276 Fourth Avenue, Chula Vista, CA 91910',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['91909', '91910', '91911', '91912', '91913', '91914', '91915', '91921'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'Valid Contractor\'s License',
+                        'Workers\' Compensation Insurance',
+                        'Property Owner Consent Form',
+                        'Product Specification Sheets',
+                        'Cool Roof Certification (Title 24)',
+                        'Waste Management Plan'
+                    ],
+                    commercial: [
+                        'All residential requirements plus:',
+                        'Engineered plans for modifications',
+                        'Drainage calculations',
+                        'ADA compliance verification'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$180 - $350',
+                    'Re-roof (Commercial)': '$350 - $900',
+                    'Plan Check': '60% of permit fee',
+                    'Technology Fee': '$25',
+                    'State Fee': '$4 per $1000 valuation'
+                },
+                inspections: [
+                    'Sheathing/Deck Inspection',
+                    'Underlayment Inspection',
+                    'Final Roof Inspection'
+                ],
+                submissionProcess: [
+                    'Register on Accela portal',
+                    'Complete online application',
+                    'Upload all documents',
+                    'Pay fees electronically',
+                    'Schedule inspections online or call'
+                ],
+                processingTime: '2-4 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Oceanside': {
+                name: 'City of Oceanside',
+                phone: '(760) 435-3940',
+                website: 'https://www.oceansideca.gov/government/development-services',
+                portal: 'https://energov.oceansideca.gov/',
+                email: 'permittech@oceansideca.gov',
+                address: '300 N. Coast Highway, Oceanside, CA 92054',
+                hours: 'Mon-Thu: 8:00 AM - 5:00 PM, Fri: 8:00 AM - 4:00 PM',
+                zipCodes: ['92003', '92049', '92051', '92052', '92054', '92055', '92056', '92057', '92058', '92068'],
+                requirements: {
+                    residential: [
+                        'Permit Application Form',
+                        'Contractor License Verification',
+                        'Workers\' Comp Declaration',
+                        'Owner Authorization',
+                        'Material Specifications',
+                        'Energy Compliance Forms'
+                    ],
+                    commercial: [
+                        'All residential plus:',
+                        'Site plan',
+                        'Roof plan with slopes',
+                        'Structural details if applicable'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$175 - $325',
+                    'Re-roof (Commercial)': '$325 - $850',
+                    'Plan Review': '65% of permit fee',
+                    'Online Processing': '$20'
+                },
+                inspections: [
+                    'Deck Inspection if repairs needed',
+                    'In-progress Inspection',
+                    'Final Inspection'
+                ],
+                submissionProcess: [
+                    'Submit through EnerGov portal',
+                    'Upload required documents',
+                    'Pay online',
+                    'Print permit',
+                    'Call for inspections'
+                ],
+                processingTime: '1-2 days for re-roof, 5-7 days with plan check',
+                onlineSubmission: true,
+                expressService: true
+            },
+            'Escondido': {
+                name: 'City of Escondido',
+                phone: '(760) 839-4647',
+                website: 'https://www.escondido.org/building-division',
+                portal: 'https://aca-prod.accela.com/escondido/',
+                email: 'building@escondido.org',
+                address: '201 N. Broadway, Escondido, CA 92025',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92025', '92026', '92027', '92029', '92030', '92033', '92046'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'C-39 License Copy',
+                        'Workers\' Compensation',
+                        'Owner Authorization Letter',
+                        'Product Data Sheets',
+                        'Title 24 Documentation'
+                    ],
+                    commercial: [
+                        'Residential requirements plus:',
+                        'Roof plans',
+                        'Structural calculations',
+                        'Business Tax Certificate'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$165 - $300',
+                    'Re-roof (Commercial)': '$300 - $750',
+                    'Plan Check': '65% of permit fee',
+                    'Strong Motion': '$13'
+                },
+                inspections: [
+                    'Sheathing Inspection',
+                    'Underlayment/Dry-in',
+                    'Final Inspection'
+                ],
+                submissionProcess: [
+                    'Apply online via Accela',
+                    'Submit documents',
+                    'Pay fees',
+                    'Receive digital permit',
+                    'Request inspections online'
+                ],
+                processingTime: '24-48 hours for simple re-roof',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Carlsbad': {
+                name: 'City of Carlsbad',
+                phone: '(760) 602-2719',
+                website: 'https://www.carlsbadca.gov/departments/community-development',
+                portal: 'https://permits.carlsbadca.gov/',
+                email: 'planning@carlsbadca.gov',
+                address: '1635 Faraday Avenue, Carlsbad, CA 92008',
+                hours: 'Mon-Fri: 8:00 AM - 4:00 PM',
+                zipCodes: ['92008', '92009', '92010', '92011', '92013', '92018'],
+                requirements: {
+                    residential: [
+                        'Online Permit Application',
+                        'Contractor License',
+                        'Workers\' Comp Certificate',
+                        'Authorization from Owner',
+                        'Manufacturer Specs',
+                        'Cool Roof Compliance'
+                    ],
+                    commercial: [
+                        'All residential plus:',
+                        'Plans (2 sets)',
+                        'CalGreen Checklist',
+                        'Stormwater Management Plan'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$195 - $375',
+                    'Re-roof (Commercial)': '$375 - $950',
+                    'Plan Check': '70% of permit fee',
+                    'Technology Surcharge': '$30'
+                },
+                inspections: [
+                    'Nail/Deck Inspection',
+                    'Waterproofing Inspection',
+                    'Final Roof Inspection'
+                ],
+                submissionProcess: [
+                    'Create account on permit portal',
+                    'Submit application and documents',
+                    'Pay fees online',
+                    'Download approved permit',
+                    'Schedule inspections via portal'
+                ],
+                processingTime: '1-3 business days',
+                onlineSubmission: true,
+                expressService: true
+            },
+            // North County Cities
+            'Vista': {
+                name: 'City of Vista',
+                phone: '(760) 643-5280',
+                website: 'https://www.cityofvista.com/departments/building',
+                portal: 'https://vista.hdlgov.com/',
+                email: 'building@cityofvista.com',
+                address: '200 Civic Center Drive, Vista, CA 92084',
+                hours: 'Mon-Thu: 7:30 AM - 5:30 PM',
+                zipCodes: ['92081', '92083', '92084', '92085'],
+                requirements: {
+                    residential: [
+                        'Building Permit App',
+                        'Contractor Info',
+                        'Insurance Documents',
+                        'Owner Permission',
+                        'Product Details',
+                        'Title 24 Forms'
+                    ],
+                    commercial: [
+                        'Plus: Plans and calculations'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$170 - $320',
+                    'Re-roof (Commercial)': '$320 - $800',
+                    'Plan Check': '65% of permit',
+                    'Records Fee': '$10'
+                },
+                inspections: [
+                    'Tear-off',
+                    'Dry-in',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Apply online',
+                    'Upload docs',
+                    'Pay online',
+                    'Download permit',
+                    'Request inspections'
+                ],
+                processingTime: '1-2 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'San Marcos': {
+                name: 'City of San Marcos',
+                phone: '(760) 744-1050',
+                website: 'https://www.san-marcos.net/departments/development-services',
+                portal: 'https://permits.san-marcos.net/',
+                email: 'permits@san-marcos.net',
+                address: '1 Civic Center Drive, San Marcos, CA 92069',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92069', '92078', '92096'],
+                requirements: {
+                    residential: [
+                        'Permit Application',
+                        'Contractor License/Insurance',
+                        'Property Owner Authorization',
+                        'Product Specifications',
+                        'Title 24 Compliance'
+                    ],
+                    commercial: [
+                        'Plus: Engineered drawings and calcs'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$180 - $340',
+                    'Re-roof (Commercial)': '$340 - $850',
+                    'Plan Check': '65% of permit fee',
+                    'Technology Fee': '$25'
+                },
+                inspections: [
+                    'Deck/Sheathing',
+                    'Underlayment',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Online submission preferred',
+                    'Upload all documents',
+                    'Pay fees online',
+                    'Print permit',
+                    'Schedule inspections online'
+                ],
+                processingTime: '2-3 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Encinitas': {
+                name: 'City of Encinitas',
+                phone: '(760) 633-2710',
+                website: 'https://encinitasca.gov/departments/development-services',
+                portal: 'https://energov.encinitasca.gov/',
+                email: 'building@encinitasca.gov',
+                address: '505 S. Vulcan Avenue, Encinitas, CA 92024',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92023', '92024', '92075', '92091', '92092', '92093'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'C-39 License and Insurance',
+                        'Owner Authorization',
+                        'Material Data Sheets',
+                        'Cool Roof Certification'
+                    ],
+                    commercial: [
+                        'Plus: Site plan and roof plan'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$185 - $350',
+                    'Re-roof (Commercial)': '$350 - $900',
+                    'Plan Check': '70% of permit fee',
+                    'Processing': '$30'
+                },
+                inspections: [
+                    'Sheathing',
+                    'Underlayment',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Submit via EnerGov portal',
+                    'Upload documents',
+                    'Pay online',
+                    'Download permit',
+                    'Request inspections'
+                ],
+                processingTime: '1-3 business days',
+                onlineSubmission: true,
+                expressService: true
+            },
+            'Solana Beach': {
+                name: 'City of Solana Beach',
+                phone: '(858) 720-2440',
+                website: 'https://www.cityofsolanabeach.org/departments/building',
+                portal: 'https://permits.cityofsolanabeach.org/',
+                email: 'building@cosb.org',
+                address: '635 S. Highway 101, Solana Beach, CA 92075',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92075'],
+                requirements: {
+                    residential: [
+                        'Permit Application',
+                        'License and Insurance',
+                        'Owner Consent',
+                        'Product Information',
+                        'Energy Compliance'
+                    ],
+                    commercial: [
+                        'Plus: Professional plans'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$175 - $325',
+                    'Re-roof (Commercial)': '$325 - $800',
+                    'Plan Review': '65% of permit',
+                    'Admin Fee': '$25'
+                },
+                inspections: [
+                    'Deck',
+                    'Dry-in',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Online or in-person',
+                    'Submit documents',
+                    'Pay fees',
+                    'Receive permit',
+                    'Call for inspections'
+                ],
+                processingTime: '1-2 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Del Mar': {
+                name: 'City of Del Mar',
+                phone: '(858) 755-9313',
+                website: 'https://www.delmar.ca.us/departments/planning-community-development',
+                portal: 'https://permits.delmar.ca.us/',
+                email: 'planning@delmar.ca.us',
+                address: '1050 Camino Del Mar, Del Mar, CA 92014',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92014'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'Contractor Documentation',
+                        'Owner Authorization',
+                        'Product Specs',
+                        'Title 24 Forms'
+                    ],
+                    commercial: [
+                        'Plus: Detailed plans and calculations'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$200 - $400',
+                    'Re-roof (Commercial)': '$400 - $1,000',
+                    'Plan Check': '75% of permit',
+                    'Technology': '$35'
+                },
+                inspections: [
+                    'Deck/Sheathing',
+                    'Waterproofing',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Online submission',
+                    'Upload documents',
+                    'Pay fees',
+                    'Download permit',
+                    'Schedule inspections'
+                ],
+                processingTime: '2-4 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            // East County Cities
+            'El Cajon': {
+                name: 'City of El Cajon',
+                phone: '(619) 441-1716',
+                website: 'https://www.elcajon.gov/departments/community-development/building',
+                portal: 'https://permits.elcajon.gov/',
+                email: 'permits@elcajon.gov',
+                address: '200 Civic Center Way, El Cajon, CA 92020',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92019', '92020', '92021', '92022'],
+                requirements: {
+                    residential: [
+                        'Permit Application',
+                        'License & Insurance',
+                        'Owner Authorization',
+                        'Product Information',
+                        'Energy Compliance'
+                    ],
+                    commercial: [
+                        'Plus: Detailed scope and roof drainage plan'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$155 - $290',
+                    'Re-roof (Commercial)': '$290 - $700',
+                    'Plan Review': '60% of permit fee',
+                    'Microfilm': '$5'
+                },
+                inspections: [
+                    'Deck/Sheathing',
+                    'Underlayment',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Online or in-person application',
+                    'Submit documents',
+                    'Pay fees',
+                    'Pick up or print permit',
+                    'Call for inspections'
+                ],
+                processingTime: 'Same day for simple re-roof',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'La Mesa': {
+                name: 'City of La Mesa',
+                phone: '(619) 667-1177',
+                website: 'https://www.cityoflamesa.us/departments/community-development',
+                portal: 'https://permits.cityoflamesa.us/',
+                email: 'permits@cityoflamesa.us',
+                address: '8130 Allison Avenue, La Mesa, CA 91942',
+                hours: 'Mon-Thu: 7:30 AM - 5:30 PM',
+                zipCodes: ['91941', '91942', '91943', '91944'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'Contractor License/Insurance',
+                        'Owner Authorization',
+                        'Product Specifications',
+                        'Title 24 Compliance'
+                    ],
+                    commercial: [
+                        'Plus: Plans and structural details'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$165 - $310',
+                    'Re-roof (Commercial)': '$310 - $750',
+                    'Plan Check': '65% of permit fee',
+                    'Technology Fee': '$20'
+                },
+                inspections: [
+                    'Deck Inspection',
+                    'Underlayment',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Submit online or in-person',
+                    'Provide all documents',
+                    'Pay fees',
+                    'Receive permit',
+                    'Schedule inspections'
+                ],
+                processingTime: '1-2 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Santee': {
+                name: 'City of Santee',
+                phone: '(619) 258-4100',
+                website: 'https://www.cityofsanteeca.gov/departments/development-services',
+                portal: 'https://permits.cityofsanteeca.gov/',
+                email: 'permits@cityofsanteeca.gov',
+                address: '10601 Magnolia Avenue, Santee, CA 92071',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92071', '92072'],
+                requirements: {
+                    residential: [
+                        'Permit Application Form',
+                        'C-39 License',
+                        'Workers Comp Insurance',
+                        'Owner Authorization',
+                        'Material Specifications',
+                        'Energy Compliance'
+                    ],
+                    commercial: [
+                        'Plus: Site plan and roof details'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$160 - $300',
+                    'Re-roof (Commercial)': '$300 - $725',
+                    'Plan Check': '60% of permit fee',
+                    'Processing': '$15'
+                },
+                inspections: [
+                    'Sheathing',
+                    'Dry-in',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Apply online',
+                    'Upload documents',
+                    'Pay fees online',
+                    'Print permit',
+                    'Request inspections'
+                ],
+                processingTime: '1-3 business days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Lemon Grove': {
+                name: 'City of Lemon Grove',
+                phone: '(619) 825-3808',
+                website: 'https://www.lemongrove.ca.gov/departments/community-development',
+                portal: 'https://permits.lemongrove.ca.gov/',
+                email: 'building@lemongrove.ca.gov',
+                address: '3232 Main Street, Lemon Grove, CA 91945',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['91945', '91946'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'Contractor License/Insurance',
+                        'Owner Consent',
+                        'Material Data',
+                        'Title 24 Forms'
+                    ],
+                    commercial: [
+                        'Plus: Professional plans'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$150 - $280',
+                    'Re-roof (Commercial)': '$280 - $675',
+                    'Plan Review': '60% of permit',
+                    'Admin': '$10'
+                },
+                inspections: [
+                    'Deck',
+                    'Underlayment',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Submit application',
+                    'Provide documents',
+                    'Pay fees',
+                    'Receive permit',
+                    'Call for inspections'
+                ],
+                processingTime: 'Same day to 2 days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            // South Bay Cities
+            'National City': {
+                name: 'City of National City',
+                phone: '(619) 336-4310',
+                website: 'https://www.nationalcityca.gov/government/building',
+                portal: 'https://permits.nationalcityca.gov/',
+                email: 'permits@nationalcityca.gov',
+                address: '1243 National City Blvd, National City, CA 91950',
+                hours: 'Mon-Thu: 7:30 AM - 5:30 PM',
+                zipCodes: ['91950', '91951'],
+                requirements: {
+                    residential: [
+                        'Application Form',
+                        'Contractor Docs',
+                        'Owner Authorization',
+                        'Material Specs',
+                        'Energy Compliance'
+                    ],
+                    commercial: [
+                        'Plus roof plans and details'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$145 - $275',
+                    'Re-roof (Commercial)': '$275 - $650',
+                    'Plan Check': '55% of permit',
+                    'State Levy': '$4/$1000'
+                },
+                inspections: [
+                    'Deck',
+                    'In-progress',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Submit online or in-person',
+                    'Provide documents',
+                    'Pay fees',
+                    'Receive permit',
+                    'Call inspections'
+                ],
+                processingTime: 'Same day to 2 days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Imperial Beach': {
+                name: 'City of Imperial Beach',
+                phone: '(619) 628-1357',
+                website: 'https://www.imperialbeachca.gov/building',
+                portal: 'https://permits.imperialbeachca.gov/',
+                email: 'building@imperialbeachca.gov',
+                address: '825 Imperial Beach Blvd, Imperial Beach, CA 91932',
+                hours: 'Mon-Thu: 7:30 AM - 5:30 PM, Fri: 7:30 AM - 4:30 PM',
+                zipCodes: ['91932', '91933'],
+                requirements: {
+                    residential: [
+                        'Permit Application',
+                        'Contractor Info',
+                        'Owner Authorization',
+                        'Product Details',
+                        'Title 24'
+                    ],
+                    commercial: [
+                        'Plus: Plans and details'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$140 - $265',
+                    'Re-roof (Commercial)': '$265 - $625',
+                    'Plan Check': '60% of permit',
+                    'Processing': '$10'
+                },
+                inspections: [
+                    'Deck',
+                    'Dry-in',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Apply in person or online',
+                    'Submit documents',
+                    'Pay fees',
+                    'Get permit',
+                    'Schedule inspections'
+                ],
+                processingTime: '1-2 days',
+                onlineSubmission: true,
+                expressService: false
+            },
+            'Coronado': {
+                name: 'City of Coronado',
+                phone: '(619) 522-7330',
+                website: 'https://www.coronado.ca.us/government/departments/community-development',
+                portal: 'https://permits.coronado.ca.us/',
+                email: 'building@coronado.ca.us',
+                address: '1825 Strand Way, Coronado, CA 92118',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92118', '92135', '92155', '92178'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'Licensed Contractor Info',
+                        'Insurance Verification',
+                        'Owner Authorization',
+                        'Product Specifications',
+                        'Historic Review (if applicable)'
+                    ],
+                    commercial: [
+                        'Plus: Detailed plans and Navy coordination if applicable'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$195 - $385',
+                    'Re-roof (Commercial)': '$385 - $975',
+                    'Plan Check': '70% of permit fee',
+                    'Historic Review': '$150 if applicable'
+                },
+                inspections: [
+                    'Deck/Sheathing',
+                    'Underlayment',
+                    'Final',
+                    'Historic compliance if applicable'
+                ],
+                submissionProcess: [
+                    'Submit online application',
+                    'Upload all documents',
+                    'Pay fees online',
+                    'Download permit',
+                    'Schedule inspections'
+                ],
+                processingTime: '2-4 business days, 5-10 with historic review',
+                onlineSubmission: true,
+                expressService: false
+            },
+            // Additional East County
+            'Poway': {
+                name: 'City of Poway',
+                phone: '(858) 668-4650',
+                website: 'https://www.poway.org/departments/development-services',
+                portal: 'https://permits.poway.org/',
+                email: 'building@poway.org',
+                address: '13325 Civic Center Drive, Poway, CA 92064',
+                hours: 'Mon-Thu: 7:30 AM - 5:30 PM, Fri: 7:30 AM - 4:30 PM',
+                zipCodes: ['92064', '92065', '92074'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application',
+                        'C-39 License and Insurance',
+                        'Owner Authorization',
+                        'Product Data Sheets',
+                        'Title 24 Documentation'
+                    ],
+                    commercial: [
+                        'Plus: Plans and engineering'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$175 - $335',
+                    'Re-roof (Commercial)': '$335 - $825',
+                    'Plan Check': '65% of permit fee',
+                    'Technology': '$25'
+                },
+                inspections: [
+                    'Sheathing',
+                    'Underlayment',
+                    'Final'
+                ],
+                submissionProcess: [
+                    'Online application',
+                    'Upload documents',
+                    'Pay fees online',
+                    'Print permit',
+                    'Request inspections online'
+                ],
+                processingTime: '1-3 business days',
+                onlineSubmission: true,
+                expressService: true
+            },
+            // Tribal Lands Jurisdictions
+            'Sycuan': {
+                name: 'Sycuan Band of the Kumeyaay Nation',
+                phone: '(619) 445-2613',
+                website: 'https://www.sycuan.com/',
+                portal: 'Contact directly',
+                email: 'permits@sycuan.com',
+                address: '1 Kwaaypaay Court, El Cajon, CA 92019',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92019-tribal'],
+                requirements: {
+                    residential: [
+                        'Tribal Building Permit Application',
+                        'Contractor must be approved by Tribal Council',
+                        'Proof of Insurance specific to tribal lands',
+                        'Environmental Review may be required',
+                        'Cultural Resource Review if near sensitive areas'
+                    ],
+                    commercial: [
+                        'All residential plus:',
+                        'Tribal Enterprise approval',
+                        'Gaming Commission review if applicable',
+                        'Federal compliance documentation'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': 'Contact Tribal Office',
+                    'Re-roof (Commercial)': 'Contact Tribal Office',
+                    'Plan Check': 'Included',
+                    'Environmental Review': 'If required'
+                },
+                inspections: [
+                    'Tribal Inspector coordination required',
+                    'Federal standards apply',
+                    'Schedule through Tribal Office'
+                ],
+                submissionProcess: [
+                    'Contact Tribal Building Department',
+                    'Submit application with Tribal approval',
+                    'Environmental and Cultural review',
+                    'Tribal Council approval if needed',
+                    'Coordinate inspections with Tribal Office'
+                ],
+                processingTime: '5-10 business days',
+                onlineSubmission: false,
+                expressService: false,
+                tribalJurisdiction: true
+            },
+            'Viejas': {
+                name: 'Viejas Band of Kumeyaay Indians',
+                phone: '(619) 659-2300',
+                website: 'https://www.viejas.com/',
+                portal: 'Contact directly',
+                email: 'development@viejas.com',
+                address: '1 Viejas Grade Road, Alpine, CA 91901',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['91901-tribal'],
+                requirements: {
+                    residential: [
+                        'Tribal Permit Application',
+                        'Contractor Tribal Registration',
+                        'Special Insurance for Tribal Lands',
+                        'Environmental Assessment',
+                        'Cultural Compliance'
+                    ],
+                    commercial: [
+                        'Plus: Federal and Tribal compliance docs'
+                    ]
+                },
+                fees: {
+                    'Permit Fees': 'Contact Tribal Development Office',
+                    'Review Fees': 'Based on project scope'
+                },
+                inspections: [
+                    'Coordinated through Tribal Department',
+                    'Federal guidelines apply'
+                ],
+                submissionProcess: [
+                    'Initial consultation with Tribal Development',
+                    'Submit complete application package',
+                    'Review by Tribal departments',
+                    'Approval process',
+                    'Inspection coordination'
+                ],
+                processingTime: '7-14 business days',
+                onlineSubmission: false,
+                expressService: false,
+                tribalJurisdiction: true
+            },
+            'Barona': {
+                name: 'Barona Band of Mission Indians',
+                phone: '(619) 443-6612',
+                website: 'https://www.barona.com/',
+                portal: 'Contact directly',
+                email: 'planning@barona.com',
+                address: '1095 Barona Road, Lakeside, CA 92040',
+                hours: 'Mon-Fri: 8:00 AM - 5:00 PM',
+                zipCodes: ['92040-tribal'],
+                requirements: {
+                    residential: [
+                        'Barona Building Permit Form',
+                        'Tribal-approved Contractor',
+                        'Sovereign Immunity Waiver',
+                        'Environmental Review',
+                        'Archaeological Survey if required'
+                    ],
+                    commercial: [
+                        'Plus: Gaming Commission approval if applicable'
+                    ]
+                },
+                fees: {
+                    'Application': 'Contact Planning Department',
+                    'Reviews': 'Project dependent'
+                },
+                inspections: [
+                    'Tribal Building Official',
+                    'Federal compliance verification'
+                ],
+                submissionProcess: [
+                    'Pre-application meeting recommended',
+                    'Submit to Planning Department',
+                    'Environmental and Cultural review',
+                    'Tribal approval',
+                    'Inspection scheduling'
+                ],
+                processingTime: '5-10 business days',
+                onlineSubmission: false,
+                expressService: false,
+                tribalJurisdiction: true
+            },
+            // County Unincorporated
+            'San Diego County': {
+                name: 'San Diego County (Unincorporated Areas)',
+                phone: '(858) 565-5920',
+                website: 'https://www.sandiegocounty.gov/pds/bldg/',
+                portal: 'https://publicservices.sandiegocounty.gov/',
+                email: 'pds.permitcounter@sdcounty.ca.gov',
+                address: '5510 Overland Ave, Suite 110, San Diego, CA 92123',
+                hours: 'Mon-Fri: 8:00 AM - 4:00 PM',
+                zipCodes: ['91901', '91902', '91905', '91906', '91916', '91917', '91931', '91934', '91935', '91941', '91942', '91945', '91948', '91962', '91963', '91977', '91978', '91980', '92003', '92004', '92007', '92014', '92028', '92036', '92059', '92060', '92061', '92065', '92066', '92067', '92069', '92070', '92071', '92072', '92074', '92075', '92078', '92079', '92082', '92086', '92088', '92091', '92092', '92093', '92096'],
+                requirements: {
+                    residential: [
+                        'Building Permit Application (Form 306)',
+                        'C-39 Roofing License',
+                        'Workers\' Comp Declaration',
+                        'Property Owner Authorization',
+                        'Manufacturer Installation Instructions',
+                        'Title 24 Cool Roof Documentation',
+                        'Waste Recycling Form'
+                    ],
+                    commercial: [
+                        'All residential plus:',
+                        'Plot plan',
+                        'Roof framing plan',
+                        'Drainage details',
+                        'Structural calculations if needed'
+                    ]
+                },
+                fees: {
+                    'Re-roof (Residential)': '$210 - $425',
+                    'Re-roof (Commercial)': '$425 - $1,100',
+                    'Plan Check': '70% of permit fee',
+                    'Records Management': '$45',
+                    'Building Standards': '$20'
+                },
+                inspections: [
+                    'Sheathing/Deck Inspection',
+                    'Underlayment Inspection',
+                    'Fastener Inspection for tile/slate',
+                    'Final Inspection'
+                ],
+                submissionProcess: [
+                    'Schedule appointment or use online services',
+                    'Submit application with documents',
+                    'Plan review if required (5-10 days)',
+                    'Pay fees',
+                    'Receive permit',
+                    'Schedule inspections: (858) 565-5925'
+                ],
+                processingTime: '1-3 days for simple re-roof, 10-15 days with plan check',
+                onlineSubmission: true,
+                expressService: true
+            }
+        };
+
+        // ZIP code to city mapping
+        const zipToCity = {};
+        for (const [city, data] of Object.entries(ahjDatabase)) {
+            if (data.zipCodes) {
+                data.zipCodes.forEach(zip => {
+                    zipToCity[zip] = city;
+                });
+            }
+        }
+
+        // Initialize quick select buttons by category
+        function initializeQuickSelect() {
+            // Major Cities
+            const majorCities = ['San Diego', 'Chula Vista', 'Oceanside', 'Escondido', 'Carlsbad'];
+            populateCategory('majorCities', majorCities);
+            
+            // North County
+            const northCounty = ['Vista', 'San Marcos', 'Encinitas', 'Solana Beach', 'Del Mar'];
+            populateCategory('northCounty', northCounty);
+            
+            // East County
+            const eastCounty = ['El Cajon', 'La Mesa', 'Santee', 'Lemon Grove', 'Poway'];
+            populateCategory('eastCounty', eastCounty);
+            
+            // South Bay
+            const southBay = ['National City', 'Imperial Beach', 'Coronado'];
+            populateCategory('southBay', southBay);
+            
+            // Tribal Lands
+            const tribalLands = ['Sycuan', 'Viejas', 'Barona'];
+            populateCategory('tribalLands', tribalLands);
+            
+            // Unincorporated
+            const unincorporated = ['San Diego County'];
+            populateCategory('unincorporated', unincorporated);
+        }
+
+        function populateCategory(categoryId, cities) {
+            const categoryDiv = document.getElementById(categoryId);
+            cities.forEach(city => {
+                const btn = document.createElement('button');
+                btn.className = 'jurisdiction-btn';
+                
+                // Special handling for display names
+                if (city === 'San Diego County') {
+                    btn.textContent = 'County (Uninc.)';
+                } else if (ahjDatabase[city]?.tribalJurisdiction) {
+                    btn.textContent = city + ' Tribal';
+                } else {
+                    btn.textContent = city;
+                }
+                
+                btn.onclick = () => displayResults(city);
+                categoryDiv.appendChild(btn);
+            });
+        }
+
+        // Search function
+        function performSearch() {
+            const input = document.getElementById('searchInput').value.trim();
+            
+            if (!input) {
+                alert('Please enter a ZIP code, address, or jurisdiction name');
+                return;
+            }
+
+            // Show loading
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Searching for jurisdiction information...</p>
+                </div>
+            `;
+
+            // Simulate search delay for realism
+            setTimeout(() => {
+                let cityFound = null;
+
+                // Check if input is a ZIP code
+                if (/^\d{5}$/.test(input)) {
+                    cityFound = zipToCity[input];
+                    if (!cityFound) {
+                        resultsDiv.innerHTML = `
+                            <div class="warning">
+                                <strong>ZIP code ${input} not found in our database.</strong><br>
+                                This tool covers San Diego County jurisdictions. Please try another ZIP code or select from the categories above.
+                            </div>
+                        `;
+                        return;
+                    }
+                } else {
+                    // Search by city/jurisdiction name
+                    const searchTerm = input.toLowerCase();
+                    for (const city of Object.keys(ahjDatabase)) {
+                        if (city.toLowerCase().includes(searchTerm)) {
+                            cityFound = city;
+                            break;
+                        }
+                    }
+                    
+                    if (!cityFound) {
+                        // Try to extract ZIP from address
+                        const zipMatch = input.match(/\d{5}/);
+                        if (zipMatch) {
+                            cityFound = zipToCity[zipMatch[0]];
+                        }
+                    }
+                }
+
+                if (cityFound) {
+                    displayResults(cityFound);
+                } else {
+                    resultsDiv.innerHTML = `
+                        <div class="warning">
+                            <strong>No jurisdiction found for "${input}"</strong><br>
+                            Please try entering a valid San Diego County ZIP code or jurisdiction name.
+                        </div>
+                    `;
+                }
+            }, 500);
+        }
+
+        // Display results
+        function displayResults(city) {
+            const data = ahjDatabase[city];
+            if (!data) return;
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            
+            // Add badges
+            let badges = '';
+            if (data.onlineSubmission) badges += '<span class="badge badge-online">ONLINE</span>';
+            if (data.expressService) badges += '<span class="badge badge-express">EXPRESS</span>';
+            if (data.tribalJurisdiction) badges += '<span class="badge badge-tribal">TRIBAL</span>';
+            
+            resultsDiv.innerHTML = `
+                <div class="ahj-header">
+                    <h2 class="ahj-name">${data.name} ${badges}</h2>
+                    <div class="ahj-contact">
+                        <div class="contact-item">📍 ${data.address}</div>
+                        <div class="contact-item">📞 ${data.phone}</div>
+                        <div class="contact-item">🌐 <a href="${data.website}" target="_blank">Official Website</a></div>
+                        <div class="contact-item">💻 ${data.portal !== 'Contact directly' ? 
+                            `<a href="${data.portal}" target="_blank">Online Permit Portal</a>` : 
+                            'Contact directly - no online portal'}</div>
+                        <div class="contact-item">✉️ ${data.email}</div>
+                        <div class="contact-item">🕐 ${data.hours}</div>
+                    </div>
+                </div>
+
+                ${data.tribalJurisdiction ? `
+                    <div class="info">
+                        <strong>⚠️ Tribal Jurisdiction Notice:</strong><br>
+                        This is sovereign tribal land. Special requirements and procedures apply. 
+                        Contractors must be approved by the Tribal Council. Contact the tribal office 
+                        directly before beginning any permit process.
+                    </div>
+                ` : ''}
+
+                <div class="section">
+                    <h3 class="section-title">📋 Required Documents</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div>
+                            <h4 style="color: #6ee432; margin-bottom: 10px;">Residential Projects</h4>
+                            <ul class="requirement-list">
+                                ${data.requirements.residential.map(req => `<li>✓ ${req}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: #6ee432; margin-bottom: 10px;">Commercial Projects</h4>
+                            <ul class="requirement-list">
+                                ${data.requirements.commercial.map(req => `<li>✓ ${req}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">💰 Permit Fees</h3>
+                    <table class="fee-table">
+                        <thead>
+                            <tr>
+                                <th>Fee Type</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${Object.entries(data.fees).map(([type, amount]) => `
+                                <tr>
+                                    <td>${type}</td>
+                                    <td>${amount}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">📝 Submission Process</h3>
+                    ${data.submissionProcess.map((step, index) => `
+                        <div class="step-card">
+                            <span class="step-number">${index + 1}</span>
+                            <span class="step-text">${step}</span>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="success">
+                        <strong>Processing Time:</strong> ${data.processingTime}<br>
+                        ${data.onlineSubmission ? '✅ Online submission available' : '❌ In-person submission required'}<br>
+                        ${data.expressService ? '✅ Express service available' : '❌ Express service not available'}
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 class="section-title">🔍 Required Inspections</h3>
+                    ${data.inspections.map(inspection => `
+                        <div class="inspection-card">
+                            <div class="inspection-title">${inspection}</div>
+                            <div class="inspection-details">
+                                Schedule via ${data.portal && data.portal !== 'Contact directly' ? 'online portal or' : ''} phone: ${data.phone}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="warning">
+                        <strong>⚠️ Important:</strong> All inspections must be scheduled at least 24 hours in advance. 
+                        Ensure job site is ready and accessible for inspector. ${data.tribalJurisdiction ? 
+                        'Tribal inspections may require additional coordination and approvals.' : ''}
+                    </div>
+                </div>
+            `;
+            
+            // Scroll to results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle Enter key in search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeQuickSelect);
+    </script>
+</body>
+</html>
